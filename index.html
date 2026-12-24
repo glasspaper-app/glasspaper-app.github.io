@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glasspaper: free live wallpaper app for Mac, Intel and Apple silicon</title>
+<meta name="description" content="Free live wallpaper app for macOS 13 and later. Plays videos, GIFs and animated scenes behind your desktop icons. Runs on Intel Macs too.">
+<link rel="canonical" href="https://glasspaper-app.github.io/">
+<link rel="icon" type="image/png" href="media/icon.png">
+<link rel="stylesheet" href="style.css">
+<meta property="og:title" content="Glasspaper: live wallpaper for Mac">
+<meta property="og:description" content="Free. macOS 13 and later, Intel and Apple silicon.">
+<meta property="og:image" content="https://glasspaper-app.github.io/media/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://glasspaper-app.github.io/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Glasspaper","operatingSystem":"macOS 13 or later","applicationCategory":"DesktopEnhancementApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://glasspaper-app.github.io/"}
+</script>
+</head>
+<body>
+<div class="desk" id="desk" style="background-image:url(media/scene-ocean.jpg)">
+  <video id="wall" src="media/scene-ocean.mp4" poster="media/scene-ocean.jpg" autoplay muted loop playsinline aria-hidden="true" tabindex="-1"></video>
+  <div class="time" id="time" aria-hidden="true"></div>
+  <button class="stop" id="stop" type="button">Pause</button>
+  <div class="low">
+    <div>
+      <h1>Glasspaper puts moving wallpaper on your Mac.</h1>
+      <p class="get"><a href="https://github.com/glasspaper-app/glasspaper-app.github.io/releases/latest/download/Glasspaper.zip">Download Glasspaper</a></p>
+      <p>Free, 5.8 MB, macOS 13 or later, Intel and Apple silicon.<br>Downloading means you're OK with the <a href="terms.html">terms</a>.</p>
+    </div>
+    <fieldset class="pick" id="pick">
+      <legend>These come with it. Try one:</legend>
+      <button type="button" data-s="ocean" aria-pressed="true" aria-label="Moonlit ocean" style="background-image:url(media/scene-ocean.jpg)"></button>
+      <button type="button" data-s="aurora" aria-pressed="false" aria-label="Aurora" style="background-image:url(media/scene-aurora.jpg)"></button>
+      <button type="button" data-s="synthwave" aria-pressed="false" aria-label="Synthwave" style="background-image:url(media/scene-synthwave.jpg)"></button>
+      <button type="button" data-s="rain" aria-pressed="false" aria-label="Rain on Glass" style="background-image:url(media/scene-rain.jpg)"></button>
+      <button type="button" data-s="liquid" aria-pressed="false" aria-label="Liquid" style="background-image:url(media/scene-liquid.jpg)"></button>
+    </fieldset>
+  </div>
+</div>
+
+<main>
+<h2>What it does</h2>
+<p>It plays behind your desktop icons. Use one of the built-in scenes, or drag in your own video, GIF or picture. There's a clock you can move around, and widgets for the weather, your calendar and how busy your Mac is.</p>
+<figure><video src="media/own.mp4" poster="media/own.jpg" width="800" height="450" autoplay muted loop playsinline aria-label="Picking a sunset video in Settings, which then plays behind the desktop"></video><figcaption>A video of your own. Add it once and it stays in the list.</figcaption></figure>
+<p>You can also search for pictures from <a href="https://wallhaven.cc/">wallhaven.cc</a> inside the app.</p>
+<figure><video src="media/widgets.mp4" poster="media/widgets.jpg" width="800" height="450" autoplay muted loop playsinline aria-label="Clock, weather, calendar and stats on a moonlit ocean wallpaper"></video><figcaption>The clock and widgets. You pick which ones show.</figcaption></figure>
+<p>If you use Spotify, a small player shows the song and lets you pause or skip from the desktop.</p>
+<figure><video src="media/spotify.mp4" poster="media/spotify.jpg" width="800" height="450" autoplay muted loop playsinline aria-label="A music player on the desktop with album cover, song and buttons"></video><figcaption>Made-up song. The bars under it are a Pro feature.</figcaption></figure>
+
+<h2>Will it slow down my Mac?</h2>
+<p>A little. I measured it on my 2017 iMac with a 5K screen:</p>
+<ul>
+<li>A built-in scene: about 8% of one processor core, and 4 to 8% of the graphics chip. That's at 60 frames a second. At 30 it's about 5% of a core.</li>
+<li>When a window covers the desktop: 0% of the processor, because it stops.</li>
+<li>Memory: about 140 MB with a video, the clock and the music bars all on.</li>
+</ul>
+<p>It also slows down when a game needs the graphics chip. On a MacBook it gets lighter on battery, or you can make it stop until you plug in.</p>
+
+<h2 id="install">Installing it</h2>
+<p>Apple charges $99 a year to check an app, and I haven't paid that. So your Mac will warn you the first time.</p>
+<ol>
+<li>Unzip it and drag Glasspaper into Applications. If you're not allowed to, make a folder called Applications in your home folder and use that.</li>
+<li>Open it and close the warning.</li>
+<li>Go to System Settings, then Privacy &amp; Security. Scroll down and click Open Anyway. It may ask for a password.</li>
+</ol>
+<p>The icon shows up in the menu bar. If the notch hides it, open Glasspaper again and Settings comes up.</p>
+
+<h2>Free and Pro</h2>
+<p>The app is free and doesn't expire. For the first 7 days you also get the Pro extras: video on the lock screen, music bars, two more clock styles (the big one at the top of this page is one of them), colors from the album cover, and a different wallpaper on each monitor. Then those switch off and everything else stays. You can't buy Pro yet. When you can, it'll be one payment, not a subscription.</p>
+
+<h2>What it can't do yet</h2>
+<ul>
+<li>Play Wallpaper Engine scenes. That's a different app, by other people, and <a href="wallpaper-engine-mac.html">it isn't on Mac</a>.</li>
+<li>Update itself. Check back here for new versions.</li>
+<li>Lock screen video has only been tried on macOS 13. On newer versions it starts turned off.</li>
+<li>It has run on Apple silicon with macOS 15 and 26, but not on a MacBook yet.</li>
+</ul>
+
+<h2>Removing it</h2>
+<p>Turn off Launch at login in Settings, quit, and drag it to the Trash. Your old wallpaper picture comes back when you quit. If you had one of Apple's moving ones, you may have to pick it again.</p>
+<p>Your settings and the wallpapers you added stay behind. To delete those too, open Finder, choose Go, then Go to Folder, type <code>~/Library/Application Support/Glasspaper</code> and put that folder in the Trash.</p>
+
+<h2 id="versions">Versions</h2>
+<p>The newest is build 7, from December 23, 2026. It's the first public one. I'll list what changed here when there's a new one.</p>
+
+<h2>Something wrong?</h2>
+<p><a href="https://github.com/glasspaper-app/glasspaper-app.github.io/issues">Tell me here</a>. To check your download, run <code>shasum -a 256 ~/Downloads/Glasspaper.zip</code>. It should say <code>a869fbcfc6e1f430f6dc5cf7a9b5c142adc127c9a12aad571de991efdaf28916</code></p>
+</main>
+
+<footer>
+<p>Made by one person in their free time.</p>
+<p>© 2026 Glasspaper. <a href="privacy.html">Privacy</a>, <a href="terms.html">terms and credits</a>.</p>
+<p>Mac and macOS are trademarks of Apple Inc., registered in the U.S. and other countries and regions. Spotify is a trademark of Spotify AB. Glasspaper is an independent app, not affiliated with or endorsed by Apple, Spotify, Wallpaper Engine or the Glasspaper companies in Norway.</p>
+</footer>
+<script>
+(function () {
+  var wall = document.getElementById("wall"), desk = document.getElementById("desk"), stop = document.getElementById("stop"), time = document.getElementById("time");
+  var vids = [].slice.call(document.querySelectorAll("video")), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function run(on) {
+    still = !on; stop.textContent = on ? "Pause" : "Play";
+    vids.forEach(function (v) { if (on) { var p = v.play(); if (p) p.catch(function () {}); } else { v.removeAttribute("autoplay"); v.pause(); } });
+  }
+  stop.onclick = function () { run(still); };
+  if (still) run(false);
+  document.getElementById("pick").onclick = function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    [].forEach.call(this.querySelectorAll("button"), function (x) { x.setAttribute("aria-pressed", x === b); });
+    var u = "media/scene-" + b.dataset.s; desk.style.backgroundImage = "url(" + u + ".jpg)"; wall.poster = u + ".jpg"; wall.src = u + ".mp4";
+    if (!still) { var p = wall.play(); if (p) p.catch(function () {}); }
+  };
+  function tick() {
+    var d = new Date(), h = d.getHours() % 12 || 12, m = ("0" + d.getMinutes()).slice(-2);
+    time.textContent = h + ":" + m;
+    var s = document.createElement("small"); s.textContent = d.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" }); time.appendChild(s);
+    setTimeout(tick, (60 - d.getSeconds()) * 1000);
+  }
+  tick();
+})();
+</script>
+</body>
+</html>

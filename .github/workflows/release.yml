@@ -1,0 +1,21 @@
+# A new zip in download/ becomes a release, so GitHub counts the downloads.
+name: Release
+on:
+  push:
+    branches: [main]
+    paths: ["download/**"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the zip and release it
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd download
+          sha256sum -c Glasspaper.zip.sha256
+          gh release create "build-$(cat BUILD)" Glasspaper.zip Glasspaper.zip.sha256 \
+            --title "Glasspaper, build $(cat BUILD)" --notes "For macOS 13 or later, Intel and Apple silicon. How to install: https://glasspaper-app.github.io/#install"
