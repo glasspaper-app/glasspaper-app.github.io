@@ -201,6 +201,8 @@ def check_entry(where: str, entry: Any, pages: Dict[str, Page]) -> Optional[int]
     chips: Any = entry.get("chips")
     if not isinstance(chips, list) or not chips or not set(chips) <= {"intel", "apple"}:
         fail(where, f"build {build}: chips has to be a list of intel and apple")
+    if len(str(entry.get("name", ""))) > 24:
+        fail(where, f"build {build}: the app cuts names after 24 letters")
     address: str = str(entry.get("page"))
     if not address.startswith(SITE):
         fail(where, f"build {build}: page isn't on this site")
@@ -234,6 +236,8 @@ def check_versions(pages: Dict[str, Page]) -> Tuple[Dict[str, Any], Set[int], Se
         for e in edition.get("pulled", []):
             if not e.get("reason"):
                 fail(label, f"build {e['build']} is pulled without a reason")
+            elif len(e["reason"]) > 140:
+                fail(label, f"build {e['build']}: the app cuts reasons after 140 letters")
         if name == "free":
             free_older, free_pulled = older, pulled
     usable: bool = isinstance(newest, dict) and type(newest.get("build")) is int
