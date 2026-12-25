@@ -26,7 +26,7 @@
     <div>
       <h1>Glasspaper puts moving wallpaper on your Mac.</h1>
       <p class="get"><a href="https://github.com/glasspaper-app/glasspaper-app.github.io/releases/latest/download/Glasspaper.zip">Download Glasspaper</a></p>
-      <p>Free, 19.5 MB. One file for macOS 13&nbsp;to&nbsp;27, Intel and Apple silicon.<br>Downloading means you're OK with the <a href="terms.html">terms</a>.</p>
+      <p>Free, 19.6 MB. One file for macOS 13&nbsp;to&nbsp;27, Intel and Apple silicon.<br>Downloading means you're OK with the <a href="terms.html">terms</a>.</p>
     </div>
     <fieldset class="pick" id="pick">
       <legend>Try one. The ones marked Pro are on for the first 7 days.</legend>
@@ -113,18 +113,21 @@
 <p>Your settings and the wallpapers you added stay behind. To delete those too, open Finder, choose Go, then Go to Folder, type <code>~/Library/Application Support/Glasspaper</code> and put that folder in the Trash.</p>
 
 <h2 id="versions">Versions</h2>
-<p>The newest is build 17, version 1.1, from December 25, 2026.</p>
+<p>The newest is build 18, version 1.1.1, from December 25, 2026. It's all fixes:</p>
 <ul>
-<li>New: Black Hole, First Light and City Lights. They're Pro. Aurora and Nebula look better too. The pictures in them are why the download got bigger.</li>
-<li>New: a moving lock screen that also works on macOS 26 and 27.</li>
-<li>New: it looks once a day if there's a newer version.</li>
-<li>Fixes for the notch, small screens and a second monitor.</li>
-<li>If it keeps crashing right after it opens, it starts with only the basics on, so you can still get into Settings.</li>
+<li>With a different wallpaper on each monitor, one of them could get stuck on its old one.</li>
+<li>Next and the timer got stuck on a wallpaper that couldn't be shown.</li>
+<li>Some videos stood still for a moment at the end of every loop. If one you already have still does that, remove it and add it again.</li>
+<li>Some videos with a broken length could fill up your Mac's memory.</li>
+<li>The calendar widget couldn't get permission on macOS 14 and later. This should fix it, but I couldn't test it, so <a href="https://github.com/glasspaper-app/glasspaper-app.github.io/issues">tell me</a> if it still doesn't ask.</li>
+<li>A wrong number from the weather service could crash it.</li>
+<li>Smaller ones in search, favorites, the Spotify player and the shortcut names on keyboards that aren't American.</li>
 </ul>
+<p>When Pro goes on sale, the free version can't hide the Glasspaper label anymore.</p>
 <p><a href="older.html">Older versions</a> are still here, with their sizes and checksums.</p>
 
 <h2>Something wrong?</h2>
-<p><a href="https://github.com/glasspaper-app/glasspaper-app.github.io/issues">Tell me here</a>. To check your download, run <code>shasum -a 256 ~/Downloads/Glasspaper.zip</code>. It should say <code>3989ca9fea5dacf345f3cea9588fae2481898bade1dfa35dbdf60650f72ffe00</code></p>
+<p><a href="https://github.com/glasspaper-app/glasspaper-app.github.io/issues">Tell me here</a>. To check your download, run <code>shasum -a 256 ~/Downloads/Glasspaper.zip</code>. It should say <code>9cb6b3db25ec8150367a83c19566eaf8dc6e810b64103debf318d12923d59916</code></p>
 </main>
 
 <footer>

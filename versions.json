@@ -2,13 +2,20 @@
   "editions": {
     "free": {
       "newest": {
-        "build": 17,
-        "name": "1.1",
+        "build": 18,
+        "name": "1.1.1",
         "minMacOS": "13.0",
         "chips": ["intel", "apple"],
         "page": "https://glasspaper-app.github.io/"
       },
       "older": [
+        {
+          "build": 17,
+          "name": "1.1",
+          "minMacOS": "13.0",
+          "chips": ["intel", "apple"],
+          "page": "https://glasspaper-app.github.io/older.html#build-17"
+        },
         {
           "build": 9,
           "name": "build 9",
@@ -28,5 +35,6 @@
     }
   },
   "lockScreenOff": [],
-  "donate": false
+  "donate": false,
+  "proOnSale": false
 }
