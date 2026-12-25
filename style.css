@@ -3,7 +3,7 @@ html { font: 17px/1.55 Georgia, "Times New Roman", serif; color: #1c1b19; backgr
 body { margin: 0; }
 a { color: #1c1b19; text-underline-offset: 3px; }
 a:hover { text-decoration-thickness: 2px; }
-a:focus-visible, button:focus-visible { outline: 3px solid #1c1b19; outline-offset: 3px; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid #1c1b19; outline-offset: 3px; }
 main, footer { width: min(620px, 100% - 44px); margin: 0 auto; }
 h1, h2 { font-weight: 400; line-height: 1.15; }
 h2 { font-size: 26px; margin: 58px 0 10px; }
@@ -11,6 +11,13 @@ p, ul, ol { margin: 0 0 16px; }
 ul, ol { padding-left: 20px; }
 li { margin-bottom: 7px; }
 code { font: 13px/1.5 Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+.macs { width: 100%; border-collapse: collapse; margin: 0 0 16px; }
+.macs th, .macs td { padding: 8px 0; border-top: 1px solid #cfc9bb; text-align: left; vertical-align: top; }
+.macs tr:last-child > * { border-bottom: 1px solid #cfc9bb; }
+.macs th { width: 10em; padding-right: 16px; font-weight: 400; }
+details { border-top: 1px solid #cfc9bb; }
+details:last-of-type { border-bottom: 1px solid #cfc9bb; margin-bottom: 16px; }
+summary { padding: 9px 0; cursor: pointer; }
 figure { margin: 34px 0; }
 figure video { display: block; width: 100%; height: auto; background: #0b1220; }
 figcaption { font-size: 15px; color: #5b574f; margin-top: 8px; }
@@ -27,7 +34,10 @@ footer a { color: #5b574f; }
 .low h1 { font-size: clamp(24px, 3vw, 34px); margin: 0 0 12px; max-width: 15em; text-wrap: balance; }
 .low p { margin: 0; font-size: 15px; }
 .low a { color: #fff; }
-.low .get { font-size: 21px; }
+.low .get { font-size: 21px; margin-bottom: 12px; }
+.low .get a { display: inline-block; padding: 8px 18px; color: #1c1b19; background: #fff; text-decoration: none; }
+.low .get a:hover { text-decoration: underline; }
+.low .get a:focus-visible { outline-color: #fff; }
 .pick { display: flex; gap: 9px; border: 0; padding: 0; margin: 0; min-width: 0; }
 .pick legend { font-size: 15px; padding: 0 0 8px; }
 .pick button { width: 92px; aspect-ratio: 16 / 10; padding: 0; border: 2px solid transparent; background: center / cover; cursor: pointer; }
@@ -39,4 +49,5 @@ footer a { color: #5b574f; }
   .pick button { width: auto; flex: 1; min-width: 0; }
   .time { top: 11vh; }
 }
+@media (max-width: 480px) { .macs th { width: 7.5em; } }
 @media print { .desk { height: auto; color: #000; } }

@@ -1,0 +1,11 @@
+{
+  "editions": {
+    "free": {
+      "newest": { "build": 9, "name": "build 9", "minMacOS": "13.0", "chips": ["intel", "apple"], "page": "https://glasspaper-app.github.io/" },
+      "older": [
+        { "build": 7, "name": "build 7", "minMacOS": "13.0", "chips": ["intel", "apple"], "page": "https://glasspaper-app.github.io/older.html#build-7" }
+      ],
+      "pulled": []
+    }
+  }
+}

@@ -26,7 +26,8 @@
     <div>
       <h1>Glasspaper puts moving wallpaper on your Mac.</h1>
       <p class="get"><a href="https://github.com/glasspaper-app/glasspaper-app.github.io/releases/latest/download/Glasspaper.zip">Download Glasspaper</a></p>
-      <p>Free, 5.9 MB, macOS 13 or later, Intel and Apple silicon.<br>Downloading means you're OK with the <a href="terms.html">terms</a>.</p>
+      <!-- CHECK: macOS 27 at the top end, once the tests there are in -->
+      <p>Free, 5.9 MB. One file for macOS 13&nbsp;to&nbsp;27, Intel and Apple silicon.<br>Downloading means you're OK with the <a href="terms.html">terms</a>.</p>
     </div>
     <fieldset class="pick" id="pick">
       <legend>These come with it. Try one:</legend>
@@ -48,6 +49,22 @@
 <p>If you use Spotify, a small player shows the song and lets you pause or skip from the desktop.</p>
 <figure><video src="media/spotify.mp4" poster="media/spotify.jpg" width="800" height="450" autoplay muted loop playsinline aria-label="A music player on the desktop with album cover, song and buttons"></video><figcaption>Made-up song. The bars under it are a Pro feature.</figcaption></figure>
 
+<h2 id="works">Will it run on my Mac?</h2>
+<table class="macs">
+<tr><th scope="row">macOS 12 or older</th><td>No, it won't open.</td></tr>
+<tr><th scope="row">macOS 13</th><td>Yes. I make it on this one.</td></tr>
+<tr><th scope="row">macOS 14</th><td>It should, but I haven't tested it.</td></tr>
+<!-- CHECK: macOS 15, results on real Macs, both chips -->
+<tr><th scope="row">macOS 15</th><td>Yes.</td></tr>
+<!-- CHECK: macOS 26 and 27, results on real Macs, both chips, and that Apple's glass shows on 27 -->
+<tr><th scope="row">macOS 26 and&nbsp;27</th><td>Yes, and the glass cards use Apple's own glass. On older ones the app draws its own.</td></tr>
+</table>
+<p>To see which one you have, click the Apple menu, then About This Mac.</p>
+<!-- CHECK: MacBook -->
+<p>Intel and Apple silicon both work, but it hasn't run on a MacBook yet.</p>
+<!-- CHECK: lock screen on macOS 14 and later, still off at first and still only tried on 13 -->
+<p>Video on the lock screen is made for macOS 13, the only one I've tried it on. On newer ones it starts turned off.</p>
+
 <h2>Will it slow down my Mac?</h2>
 <p>A little. I measured it on my 2017 iMac with a 5K screen:</p>
 <ul>
@@ -61,9 +78,25 @@
 <p>Apple charges $99 a year to check an app, and I haven't paid that. So your Mac will warn you the first time.</p>
 <ol>
 <li>Unzip it and drag Glasspaper into Applications. If you're not allowed to, make a folder called Applications in your home folder and use that.</li>
-<li>Open it and close the warning.</li>
-<li>Go to System Settings, then Privacy &amp; Security. Scroll down and click Open Anyway. It may ask for a password.</li>
 </ol>
+<p>The next steps depend on your macOS. Not sure which one you have? Click the Apple menu, then About This Mac.</p>
+<!-- CHECK: button names in the warnings on macOS 15, 26 and 27 -->
+<details id="mac15">
+<summary>macOS 15 or later</summary>
+<ol start="2">
+<li>Open Glasspaper. Your Mac says it wasn't opened. Click Done, not Move to Trash.</li>
+<li>Go to System Settings, then Privacy &amp; Security. Scroll down and click Open Anyway. The button is only there for about an hour after you tried to open the app.</li>
+<li>Your Mac asks once more. Click Open Anyway, and type your password if it wants it.</li>
+</ol>
+</details>
+<details id="mac13">
+<summary>macOS 13 or 14</summary>
+<ol start="2">
+<li>In Applications, hold the Control key, click Glasspaper and choose Open.</li>
+<li>Your Mac warns you. Click Open.</li>
+</ol>
+<p>If there's no Open in the warning, close it. Then go to System Settings, Privacy &amp; Security, scroll down and click Open Anyway.</p>
+</details>
 <p>The icon shows up in the menu bar. If the notch hides it, open Glasspaper again and Settings comes up.</p>
 
 <h2>Free and Pro</h2>
@@ -72,9 +105,8 @@
 <h2>What it can't do yet</h2>
 <ul>
 <li>Play Wallpaper Engine scenes. That's a different app, by other people, and <a href="wallpaper-engine-mac.html">it isn't on Mac</a>.</li>
-<li>Update itself. Check back here for new versions. To update, quit Glasspaper, then drag the new one over the old one. Your settings stay.</li>
-<li>Lock screen video has only been tried on macOS 13. On newer versions it starts turned off.</li>
-<li>It has run on Apple silicon with macOS 15 and 26, but not on a MacBook yet.</li>
+<!-- CHECK: NEXT is the first public build that looks for new ones -->
+<li>Update itself. From build NEXT on, it looks once a day and tells you when there's a new one. Before that, check back here. To update, quit Glasspaper, then drag the new one over the old one. Your settings stay.</li>
 </ul>
 
 <h2>Removing it</h2>
@@ -88,7 +120,7 @@
 <li>New: the small Glasspaper label on the desktop, and the switch to hide it.</li>
 <li>The stats widget starts a little higher.</li>
 </ul>
-<p>Build 7, from December 23, 2026, was the first public one.</p>
+<p><a href="older.html">Older versions</a> are still here, with their sizes and checksums.</p>
 
 <h2>Something wrong?</h2>
 <p><a href="https://github.com/glasspaper-app/glasspaper-app.github.io/issues">Tell me here</a>. To check your download, run <code>shasum -a 256 ~/Downloads/Glasspaper.zip</code>. It should say <code>89a08b1ad701374ce9d4509f33df37bc79383a347531fc496029e5ee1f50d0a8</code></p>
@@ -122,6 +154,12 @@
     setTimeout(tick, (60 - d.getSeconds()) * 1000);
   }
   tick();
+  // Safari and Firefox always say macOS 10.15. Chrome and Edge tell the real one here, so open those steps.
+  var ua = navigator.userAgentData;
+  if (ua && ua.getHighEntropyValues) ua.getHighEntropyValues(["platformVersion"]).then(function (v) {
+    var n = parseInt(v.platformVersion, 10); if (v.platform !== "macOS" || !(n >= 13)) return;
+    var d = document.getElementById(n < 15 ? "mac13" : "mac15"); d.open = true; d.querySelector("summary").append(" (yours)");
+  }).catch(function () {});
 })();
 </script>
 </body>
