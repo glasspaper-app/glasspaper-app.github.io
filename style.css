@@ -18,8 +18,10 @@ code { font: 13px/1.5 Menlo, Consolas, monospace; overflow-wrap: anywhere; }
 details { border-top: 1px solid #cfc9bb; }
 details:last-of-type { border-bottom: 1px solid #cfc9bb; margin-bottom: 16px; }
 summary { padding: 9px 0; cursor: pointer; }
+.boxes { display: flex; gap: 12px; align-items: flex-start; margin: 10px 0 4px; }
+.boxes img { flex: 0 1 230px; min-width: 0; height: auto; }
 figure { margin: 34px 0; }
-figure video { display: block; width: 100%; height: auto; background: #0b1220; }
+figure video, figure img { display: block; width: 100%; height: auto; background: #0b1220; }
 figcaption { font-size: 15px; color: #5b574f; margin-top: 8px; }
 footer { font-size: 14px; color: #5b574f; padding: 24px 0 56px; margin-top: 64px; border-top: 1px solid #cfc9bb; }
 footer a { color: #5b574f; }
@@ -38,15 +40,15 @@ footer a { color: #5b574f; }
 .low .get a { display: inline-block; padding: 8px 18px; color: #1c1b19; background: #fff; text-decoration: none; }
 .low .get a:hover { text-decoration: underline; }
 .low .get a:focus-visible { outline-color: #fff; }
-.pick { display: flex; gap: 9px; border: 0; padding: 0; margin: 0; min-width: 0; }
+.pick { display: grid; grid-template-columns: repeat(4, 92px); gap: 9px; border: 0; padding: 0; margin: 0; min-width: 0; }
 .pick legend { font-size: 15px; padding: 0 0 8px; }
-.pick button { width: 92px; aspect-ratio: 16 / 10; padding: 0; border: 2px solid transparent; background: center / cover; cursor: pointer; }
+.pick button { position: relative; width: 100%; aspect-ratio: 16 / 10; padding: 0; border: 2px solid transparent; background: center / cover; cursor: pointer; }
 .pick button[aria-pressed="true"] { border-color: #fff; }
+.pick button span { position: absolute; right: 0; bottom: 0; padding: 1px 5px; font: 12px/1.4 Georgia, serif; color: #1c1b19; background: #fff; }
 .stop { position: absolute; z-index: 2; top: 14px; right: 16px; font: 14px Georgia, serif; color: #fff; background: rgba(0, 0, 0, .45); border: 0; padding: 6px 11px; cursor: pointer; }
 @media (max-width: 860px) {
   .low { display: block; left: 20px; right: 20px; bottom: 20px; }
-  .pick { margin-top: 20px; }
-  .pick button { width: auto; flex: 1; min-width: 0; }
+  .pick { margin-top: 20px; grid-template-columns: repeat(4, minmax(0, 92px)); }
   .time { top: 11vh; }
 }
 @media (max-width: 480px) { .macs th { width: 7.5em; } }
