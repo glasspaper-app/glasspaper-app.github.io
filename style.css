@@ -5,6 +5,10 @@ a { color: #1c1b19; text-underline-offset: 3px; }
 a:hover { text-decoration-thickness: 2px; }
 a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid #1c1b19; outline-offset: 3px; }
 main, footer { width: min(620px, 100% - 44px); margin: 0 auto; }
+.top { width: min(620px, 100% - 44px); margin: 0 auto; padding: 18px 0 14px; border-bottom: 1px solid #cfc9bb; }
+.top a { display: inline-flex; align-items: center; gap: 10px; font-size: 27px; line-height: 1.2; text-decoration: none; }
+.top a:hover { text-decoration: underline; }
+.top + main h1 { margin: 34px 0 18px; }
 h1, h2 { font-weight: 400; line-height: 1.15; }
 h2 { font-size: 26px; margin: 58px 0 10px; }
 p, ul, ol { margin: 0 0 16px; }
@@ -30,7 +34,10 @@ footer a { color: #5b574f; }
 .desk { position: relative; height: 100vh; height: 100svh; min-height: 520px; overflow: hidden; background: #0b1220 center / cover no-repeat; color: #fff; }
 .desk > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .desk::after { content: ""; position: absolute; inset: auto 0 0 0; height: 62%; background: linear-gradient(transparent, rgba(0, 0, 0, .72)); pointer-events: none; }
-.time { position: absolute; z-index: 1; top: 7vh; left: 0; right: 0; text-align: center; font: 200 clamp(84px, 17vw, 210px)/1 "Helvetica Neue", Arial, sans-serif; letter-spacing: -.03em; font-variant-numeric: tabular-nums; text-shadow: 0 2px 24px rgba(0, 0, 0, .25); }
+.desk .top { position: absolute; z-index: 2; top: 0; left: 0; right: 0; width: auto; padding: 13px 130px 34px 34px; border: 0; background: linear-gradient(rgba(0, 0, 0, .5), transparent); }
+.desk .top a { color: #fff; }
+.desk .top a:focus-visible { outline-color: #fff; }
+.time { position: absolute; z-index: 1; top: max(7vh, 58px); left: 0; right: 0; text-align: center; font: 200 clamp(84px, 17vw, 210px)/1 "Helvetica Neue", Arial, sans-serif; letter-spacing: -.03em; font-variant-numeric: tabular-nums; text-shadow: 0 2px 24px rgba(0, 0, 0, .25); }
 .time small { display: block; font-size: clamp(15px, 1.9vw, 22px); font-weight: 400; letter-spacing: 0; margin-top: 10px; }
 .low { position: absolute; z-index: 1; left: 34px; right: 34px; bottom: 30px; display: flex; gap: 40px; align-items: flex-end; justify-content: space-between; }
 .low h1 { font-size: clamp(24px, 3vw, 34px); margin: 0 0 12px; max-width: 15em; text-wrap: balance; }
@@ -45,11 +52,14 @@ footer a { color: #5b574f; }
 .pick button { position: relative; width: 100%; aspect-ratio: 16 / 10; padding: 0; border: 2px solid transparent; background: center / cover; cursor: pointer; }
 .pick button[aria-pressed="true"] { border-color: #fff; }
 .pick button span { position: absolute; right: 0; bottom: 0; padding: 1px 5px; font: 12px/1.4 Georgia, serif; color: #1c1b19; background: #fff; }
-.stop { position: absolute; z-index: 2; top: 14px; right: 16px; font: 14px Georgia, serif; color: #fff; background: rgba(0, 0, 0, .45); border: 0; padding: 6px 11px; cursor: pointer; }
+.stop { position: absolute; z-index: 3; top: 14px; right: 16px; font: 14px Georgia, serif; color: #fff; background: rgba(0, 0, 0, .45); border: 0; padding: 6px 11px; cursor: pointer; }
 @media (max-width: 860px) {
   .low { display: block; left: 20px; right: 20px; bottom: 20px; }
   .pick { margin-top: 20px; grid-template-columns: repeat(4, minmax(0, 92px)); }
-  .time { top: 11vh; }
+  .desk .top { padding-left: 20px; }
+  .time { top: max(11vh, 68px); }
 }
+/* No room for the clock and the text on a small phone. */
+@media (max-width: 860px) and (max-height: 600px) { .time { display: none; } }
 @media (max-width: 480px) { .macs th { width: 7.5em; } }
 @media print { .desk { height: auto; color: #000; } }
