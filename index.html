@@ -26,7 +26,7 @@
     <div>
       <h1>Glasspaper puts moving wallpaper on your Mac.</h1>
       <p class="get"><a href="https://github.com/glasspaper-app/glasspaper-app.github.io/releases/latest/download/Glasspaper.zip">Download Glasspaper</a></p>
-      <p>Free, 19.6 MB. One file for macOS 13&nbsp;to&nbsp;27, Intel and Apple silicon.<br>Downloading means you're OK with the <a href="terms.html">terms</a>.</p>
+      <p>Free, 19.7 MB. One file for macOS 13&nbsp;to&nbsp;27, Intel and Apple silicon.<br>Downloading means you're OK with the <a href="terms.html">terms</a>.</p>
     </div>
     <fieldset class="pick" id="pick">
       <legend>Try one. The ones marked Pro are on for the first 7 days.</legend>
@@ -113,7 +113,12 @@
 <p>Your settings and the wallpapers you added stay behind. To delete those too, open Finder, choose Go, then Go to Folder, type <code>~/Library/Application Support/Glasspaper</code> and put that folder in the Trash.</p>
 
 <h2 id="versions">Versions</h2>
-<p>The newest is build 18, version 1.1.1, from December 25, 2026. It's all fixes:</p>
+<p>The newest is build 19, version 1.1.2, from December 25, 2026. It's safer, so please update:</p>
+<ul>
+<li>Other programs on your Mac could send Glasspaper hidden test commands, like deleting a wallpaper. It ignores those now.</li>
+<li>Other programs could load their code into Glasspaper and use the permissions you gave it. macOS blocks that now.</li>
+</ul>
+<p>I found both myself, and I don't know of anyone using them. New in 1.1.1, the version before:</p>
 <ul>
 <li>With a different wallpaper on each monitor, one of them could get stuck on its old one.</li>
 <li>Next and the timer got stuck on a wallpaper that couldn't be shown.</li>
@@ -127,7 +132,7 @@
 <p><a href="older.html">Older versions</a> are still here, with their sizes and checksums.</p>
 
 <h2>Something wrong?</h2>
-<p><a href="https://github.com/glasspaper-app/glasspaper-app.github.io/issues">Tell me here</a>. If it's a security problem, <a href="https://github.com/glasspaper-app/glasspaper-app.github.io/security/policy">tell me privately</a> instead. To check your download, run <code>shasum -a 256 ~/Downloads/Glasspaper.zip</code>. It should say <code>9cb6b3db25ec8150367a83c19566eaf8dc6e810b64103debf318d12923d59916</code></p>
+<p><a href="https://github.com/glasspaper-app/glasspaper-app.github.io/issues">Tell me here</a>. If it's a security problem, <a href="https://github.com/glasspaper-app/glasspaper-app.github.io/security/policy">tell me privately</a> instead. To check your download, run <code>shasum -a 256 ~/Downloads/Glasspaper.zip</code>. It should say <code>cb9177bdfe1e59a6b34b74c5c3d30a1d26d05dc50fdc6610ec15eb32ba819fa7</code></p>
 </main>
 
 <footer>
