@@ -10,7 +10,8 @@ jobs:
   release:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      # The exact commit, not the name: a name can be pointed at other code later.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - name: Check the zip and release it
         env:
           GH_TOKEN: ${{ github.token }}
